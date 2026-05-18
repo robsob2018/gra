@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dopasuj pojęcia IT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Miniaplikacja edukacyjna</p>
+        <h1>Dopasuj pojęcia IT</h1>
+        <p class="lead">Przeciągnij kafelki z pojęciami do definicji, sprawdź wynik i popraw błędy.</p>
+      </div>
+
+      <div class="level-panel" aria-label="Wybór poziomu">
+        <label for="levelSelect">Poziom</label>
+        <select id="levelSelect">
+          <option value="web">Poziom 1: podstawy WWW</option>
+          <option value="git">Poziom 2: Git i GitHub</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="status-panel" aria-label="Status gry">
+      <div class="stat">
+        <span class="stat-label">Wynik</span>
+        <strong id="scoreText">0/5</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Próby</span>
+        <strong id="attemptText">0</strong>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Postęp</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="message-panel" aria-live="polite" aria-atomic="true">
+      <p id="feedbackText">Uzupełnij wszystkie pola, a następnie sprawdź odpowiedzi.</p>
+    </section>
+
+    <section class="game-board" aria-label="Plansza dopasowywania pojęć">
+      <section class="terms-column" aria-labelledby="termsTitle">
+        <div class="column-heading">
+          <h2 id="termsTitle">Pojęcia</h2>
+          <span id="availableCount" class="pill">5 dostępnych</span>
+        </div>
+        <div id="termsList" class="terms-list drop-source" aria-label="Dostępne pojęcia"></div>
+      </section>
+
+      <section class="targets-column" aria-labelledby="targetsTitle">
+        <div class="column-heading">
+          <h2 id="targetsTitle">Definicje</h2>
+          <span class="pill">Upuść kafelek w polu</span>
+        </div>
+        <div id="targetsList" class="targets-list"></div>
+      </section>
+    </section>
+
+    <div class="actions" aria-label="Akcje gry">
+      <button id="checkButton" class="button primary" type="button">Sprawdź odpowiedzi</button>
+      <button id="resetButton" class="button" type="button">Resetuj</button>
+      <button id="shuffleButton" class="button" type="button">Losuj ponownie</button>
+    </div>
+
+    <p class="keyboard-hint">
+      Obsługa klawiatury: wybierz kafelek klawiszem Enter lub Spacja, przejdź do definicji tabulatorem i ponownie naciśnij Enter lub Spację.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
